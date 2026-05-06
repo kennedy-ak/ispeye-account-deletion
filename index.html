@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Your iSpeye Account</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6fa;
+      color: #1a2235;
+      line-height: 1.6;
+      padding: 24px;
+    }
+    .container {
+      max-width: 640px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      padding: 40px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #0f1c3f;
+    }
+    .subtitle {
+      color: #5b6478;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+    .info-box {
+      background: #fff8e6;
+      border-left: 4px solid #f5a623;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: #5a4a1f;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+      margin-top: 18px;
+      color: #1a2235;
+    }
+    input[type="email"], input[type="text"], textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d0d6e0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #4a6cf7;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+    .checkbox-row input { margin-top: 3px; flex-shrink: 0; }
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 13px;
+      background: #d93025;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover:not(:disabled) { background: #b3261e; }
+    button:disabled { background: #c4c8d2; cursor: not-allowed; }
+    .success, .error {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .success { background: #e6f4ea; color: #1e6a32; border-left: 4px solid #34a853; }
+    .error { background: #fce8e6; color: #a8281f; border-left: 4px solid #d93025; }
+    .footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #eaecf2;
+      font-size: 13px;
+      color: #5b6478;
+      text-align: center;
+    }
+    ul { margin: 8px 0 0 20px; font-size: 14px; color: #5b6478; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Delete Your iSpeye Account</h1>
+    <p class="subtitle">Submit this form to request permanent deletion of your iSpeye account and associated data.</p>
+
+    <div class="info-box">
+      <strong>What gets deleted:</strong>
+      <ul>
+        <li>Your account and login credentials</li>
+        <li>Uploaded eye images and scan history</li>
+        <li>All personal data linked to your account</li>
+      </ul>
+      <p style="margin-top: 10px;">Requests are processed within <strong>30 days</strong>. You will receive a confirmation email once complete.</p>
+    </div>
+
+    <form id="deletionForm" action="https://formspree.io/f/mblgpzzy" method="POST">
+      <label for="email">Account Email *</label>
+      <input type="email" id="email" name="email" required placeholder="you@example.com" />
+
+      <label for="name">Full Name (optional)</label>
+      <input type="text" id="name" name="name" placeholder="As registered" />
+
+      <label for="reason">Reason for deletion (optional)</label>
+      <textarea id="reason" name="reason" placeholder="Help us improve — why are you leaving?"></textarea>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="confirm" name="confirm" required />
+        <label for="confirm" style="margin: 0; font-weight: 400;">
+          I understand this action is permanent and all my data will be removed. I confirm this email belongs to me.
+        </label>
+      </div>
+
+      <input type="hidden" name="_subject" value="iSpeye account deletion request" />
+      <input type="text" name="_gotcha" style="display:none" />
+
+      <button type="submit" id="submitBtn">Request Account Deletion</button>
+
+      <div class="success" id="successMsg">
+        Request received. We will process your deletion within 30 days and email you when complete.
+      </div>
+      <div class="error" id="errorMsg">
+        Something went wrong. Please email <a href="mailto:belmontsolutionsgh@gmail.com">belmontsolutionsgh@gmail.com</a> directly.
+      </div>
+    </form>
+
+    <div class="footer">
+      Questions? Contact <a href="mailto:belmontsolutionsgh@gmail.com">belmontsolutionsgh@gmail.com</a><br />
+      iSpeye by Belmont Solutions
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('deletionForm');
+    const btn = document.getElementById('submitBtn');
+    const success = document.getElementById('successMsg');
+    const error = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      success.style.display = 'none';
+      error.style.display = 'none';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          success.style.display = 'block';
+          btn.textContent = 'Submitted';
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (err) {
+        error.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Request Account Deletion';
+      }
+    });
+  </script>
+</body>
+</html>
